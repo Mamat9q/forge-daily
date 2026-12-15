@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Daily — LiteForge Daily Check-in</title>
+<meta name="description" content="Daily LiteForge check-in, streaks, and ecosystem links for LitVM testnet users.">
+<style>
+  :root{
+    --bg:#06222b; --bg2:#0a3442; --card:rgba(10,52,66,.72); --line:rgba(100,191,211,.28);
+    --text:#eaf8ff; --muted:#a8cfdd; --accent:#2fd4e8; --accent2:#7ef0d4; --warn:#ffd479;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(47,212,232,.28), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(126,240,212,.16), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(145deg,rgba(47,212,232,.25),rgba(126,240,212,.12));
+    border:1px solid var(--line)}
+  h1{font-size:34px;margin:0;letter-spacing:.02em}
+  .tag{color:var(--muted);margin:4px 0 0;font-size:16px}
+  .badge{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);color:var(--accent2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:26px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card .label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  .card .value{font-size:34px;font-weight:700;margin-top:6px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+  .panel h2{margin:0 0 8px;font-size:21px}
+  .panel p{color:var(--muted);line-height:1.55;margin:6px 0}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  button{
+    appearance:none;border:1px solid var(--line);border-radius:12px;cursor:pointer;
+    padding:13px 20px;font-size:16px;font-weight:600;color:var(--text);
+    background:rgba(47,212,232,.14);transition:background .15s,transform .05s;
+  }
+  button:hover{background:rgba(47,212,232,.26)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:linear-gradient(145deg,#1599b5,#1fc8a9);border-color:transparent;color:#04222b}
+  button.primary:hover{filter:brightness(1.08)}
+  .status{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.5;word-break:break-all}
+  .status a{color:var(--accent)}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+  .links a{
+    display:block;padding:15px 16px;border:1px solid var(--line);border-radius:14px;
+    color:var(--text);text-decoration:none;background:rgba(0,0,0,.18);
+  }
+  .links a:hover{border-color:var(--accent)}
+  .links a b{display:block;font-size:16px;margin-bottom:3px}
+  .links a span{color:var(--muted);font-size:14px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--accent2);word-break:break-all}
+  footer{color:var(--muted);font-size:14px;line-height:1.6;margin-top:30px}
+  footer a{color:var(--accent)}
+  .warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2c1 4-3 5.5-3 9a3.5 3.5 0 0 0 7 0c0-1.5-.7-2.6-1.5-3.7C15.8 8.6 17 10.4 17 13a5.5 5.5 0 0 1-11 0c0-4.5 4.5-6.5 6-11z" fill="#2fd4e8"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Forge Daily</h1>
+      <p class="tag">Daily check-in and streaks on the LitVM LiteForge testnet.</p>
+    </div>
+  </header>
+  <span class="badge">LiteForge Testnet · Chain 4441 · zkLTC</span>
+
+  <section class="grid" aria-label="Network stats">
+    <div class="card"><div class="label">Total users</div><div class="value" id="totalUsers">–</div></div>
+    <div class="card"><div class="label">Total check-ins</div><div class="value" id="totalCheckIns">–</div></div>
+    <div class="card"><div class="label">Your streak</div><div class="value" id="myStreak">–</div></div>
+    <div class="card"><div class="label">Your check-ins</div><div class="value" id="myTotal">–</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Check in for today</h2>
+    <p>One check-in per wallet per UTC day. Come back tomorrow to grow your streak.
+       You only pay a small amount of testnet zkLTC for gas — get some from the
+       <a href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noopener" style="color:var(--accent)">faucet</a>
+       if your balance is empty.</p>
+    <div class="row">
+      <button id="connectBtn" class="primary">Connect wallet</button>
+      <button id="checkInBtn" disabled>Check in</button>
+    </div>
+    <div class="status" id="status">Not connected yet.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Explore LiteForge</h2>
+    <div class="links">
+      <a href="https://testnet.litvm.com" target="_blank" rel="noopener"><b>Testnet Hub</b><span>Ecosystem directory and builder submissions</span></a>
+      <a href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noopener"><b>zkLTC Faucet</b><span>Free testnet gas, 0.05 zkLTC per day</span></a>
+      <a href="https://explorer.testnet.liteforge.zeeve.net/" target="_blank" rel="noopener"><b>Block Explorer</b><span>Transactions, blocks, and contracts</span></a>
+      <a href="https://docs.litvm.com/" target="_blank" rel="noopener"><b>Documentation</b><span>Build on Litecoin's EVM rollup</span></a>
+      <a href="https://t.me/litecoinvm" target="_blank" rel="noopener"><b>Telegram</b><span>LitVM community group</span></a>
+      <a href="https://x.com/litecoinvm" target="_blank" rel="noopener"><b>X / Twitter</b><span>@litecoinvm announcements</span></a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Contract</h2>
+    <p>ForgeDaily is a small open-source contract with no owner and no admin functions.
+       It holds no funds — it only records check-in days and streaks.</p>
+    <p><code>0x73a6E5c41048E60d6753F7425d8239fDFda950Ac</code></p>
+    <p>
+      <a href="https://explorer.testnet.liteforge.zeeve.net/address/0x73a6E5c41048E60d6753F7425d8239fDFda950Ac" target="_blank" rel="noopener" style="color:var(--accent)">View on explorer</a>
+      ·
+      <a href="https://github.com/Mamat9q/forge-daily" target="_blank" rel="noopener" style="color:var(--accent)">Source on GitHub</a>
+    </p>
+  </section>
+
+  <footer>
+    <p><span class="warn">Testnet only.</span> zkLTC on LiteForge has no monetary value.
+       Use a fresh test wallet and never share your seed phrase or private key with anyone.</p>
+    <p>Built for the Litecoin ecosystem on LitVM.</p>
+  </footer>
+</div>
+
+<script>
+const RPC = "https://rpc.testnet.liteforge.zeeve.net/";
+const CONTRACT = "0x73a6E5c41048E60d6753F7425d8239fDFda950Ac";
+const CHAIN_ID_HEX = "0x1159"; // 4441
+const SEL = {
+  checkIn: "0x183ff085",
+  stats: "0x8bcdcbf3",
+  totalUsers: "0xbff1f9e1",
+  totalCheckIns: "0xa563eaa3"
+};
+let account = null;
+
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status");
+
+function setStatus(html) { statusEl.innerHTML = html; }
+function short(addr) { return addr.slice(0, 6) + "…" + addr.slice(-4); }
+
+async function rpcCall(method, params) {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+  });
+  const out = await res.json();
+  if (out.error) throw new Error(out.error.message || "RPC error");
+  return out.result;
+}
+
+async function ethCall(data) {
+  return rpcCall("eth_call", [{ to: CONTRACT, data }, "latest"]);
+}
+
+function word(hex, i) {
+  return BigInt("0x" + hex.slice(2 + i * 64, 2 + (i + 1) * 64));
+}
+
+async function refreshTotals() {
+  try {
+    const [users, checkIns] = await Promise.all([
+      ethCall(SEL.totalUsers),
+      ethCall(SEL.totalCheckIns)
+    ]);
+    $("totalUsers").textContent = word(users, 0).toString();
+    $("totalCheckIns").textContent = word(checkIns, 0).toString();
+  } catch (e) {
+    $("totalUsers").textContent = "?";
+    $("totalCheckIns").textContent = "?";
+  }
+}
+
+async function refreshMine() {
+  if (!account) return;
+  const data = SEL.stats + account.slice(2).toLowerCase().padStart(64, "0");
+  const raw = await ethCall(data);
+  const streak = word(raw, 0);
+  const best = word(raw, 1);
+  const total = word(raw, 2);
+  const checkedToday = word(raw, 4) === 1n;
+  $("myStreak").textContent = streak.toString() + (best > 0n ? " / best " + best.toString() : "");
+  $("myTotal").textContent = total.toString();
+  $("checkInBtn").disabled = checkedToday;
+  $("checkInBtn").textContent = checkedToday ? "Checked in today ✓" : "Check in";
+  return checkedToday;
+}
+
+async function ensureChain() {
+  const chainId = await window.ethereum.request({ method: "eth_chainId" });
+  if (chainId === CHAIN_ID_HEX) return;
+  try {
+    await window.ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: CHAIN_ID_HEX }]
+    });
+  } catch (e) {
+    if (e.code === 4902) {
+      await window.ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [{
+          chainId: CHAIN_ID_HEX,
+          chainName: "LitVM LiteForge",
+          nativeCurrency: { name: "zkLTC", symbol: "zkLTC", decimals: 18 },
+          rpcUrls: [RPC],
+          blockExplorerUrls: ["https://explorer.testnet.liteforge.zeeve.net/"]
+        }]
+      });
+    } else {
+      throw e;
+    }
+  }
+}
+
+$("connectBtn").addEventListener("click", async () => {
+  if (!window.ethereum) {
+    setStatus("No EVM wallet found. Install MetaMask, Rabby, or another EVM wallet, then reload.");
+    return;
+  }
+  try {
+    setStatus("Connecting…");
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    account = accounts[0];
+    await ensureChain();
+    $("connectBtn").textContent = short(account);
+    const done = await refreshMine();
+    setStatus("Connected as <code>" + account + "</code> on LitVM LiteForge." +
+      (done ? " You already checked in today — see you tomorrow." : " Ready to check in."));
+  } catch (e) {
+    setStatus("Connection failed: " + (e.message || e));
+  }
+});
+
+$("checkInBtn").addEventListener("click", async () => {
+  if (!account) return;
+  try {
+    await ensureChain();
+    $("checkInBtn").disabled = true;
+    setStatus("Confirm the check-in in your wallet…");
+    const hash = await window.ethereum.request({
+      method: "eth_sendTransaction",
+      params: [{ from: account, to: CONTRACT, data: SEL.checkIn, value: "0x0" }]
+    });
+    setStatus("Transaction sent: <a href=\"https://explorer.testnet.liteforge.zeeve.net/tx/" +
+      hash + "\" target=\"_blank\" rel=\"noopener\">" + hash + "</a><br>Waiting for confirmation…");
+    for (let i = 0; i < 40; i++) {
+      await new Promise(r => setTimeout(r, 2000));
+      const receipt = await rpcCall("eth_getTransactionReceipt", [hash]);
+      if (receipt) {
+        if (receipt.status === "0x1") {
+          await Promise.all([refreshTotals(), refreshMine()]);
+          setStatus("Checked in. Streak updated — come back tomorrow to keep it alive.");
+        } else {
+          setStatus("Transaction reverted. You may have already checked in today.");
+          await refreshMine();
+        }
+        return;
+      }
+    }
+    setStatus("Still pending. Check the explorer link above in a moment.");
+  } catch (e) {
+    setStatus("Check-in failed: " + (e.message || e));
+    try { await refreshMine(); } catch (_) {}
+  }
+});
+
+if (window.ethereum) {
+  window.ethereum.on("accountsChanged", (accounts) => {
+    account = accounts[0] || null;
+    $("connectBtn").textContent = account ? short(account) : "Connect wallet";
+    if (account) refreshMine().catch(() => {});
+  });
+  window.ethereum.on("chainChanged", () => window.location.reload());
+}
+
+refreshTotals();
+</script>
+</body>
+</html>
